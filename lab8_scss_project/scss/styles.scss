@@ -1,0 +1,528 @@
+// Лабораторна робота №8. Використання SCSS для створення адаптивних стилів
+
+// 1. Змінні кольорів і типографіки
+$primary-color: #8f1d2c;
+$secondary-color: #e7b84b;
+$text-color: #252525;
+$muted-color: #6d7075;
+$light-color: #f5f3ef;
+$white: #fff;
+
+$font-family: Arial, Helvetica, sans-serif;
+$font-size-base: 16px;
+$font-size-small: 13px;
+$font-size-large: 20px;
+$heading-xl: clamp(42px, 7vw, 88px);
+
+// 2. Мапа брейкпоінтів згідно з методичними вказівками
+$breakpoints: (
+  mobile: 576px,
+  tablet: 768px,
+  desktop: 1024px
+);
+
+// 3. Міксин для медіа-запитів
+@mixin respond-to($breakpoint) {
+  @if map-has-key($breakpoints, $breakpoint) {
+    @media (min-width: map-get($breakpoints, $breakpoint)) {
+      @content;
+    }
+  }
+}
+
+// Додатковий міксин для повторюваного оформлення
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin transition($property: all) {
+  transition: $property .25s ease;
+}
+
+// 4. Базові стилі
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: $text-color;
+  background: $white;
+  font-family: $font-family;
+  font-size: $font-size-base;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+.container {
+  width: min(100% - 40px, 1180px);
+  margin-inline: auto;
+
+  @include respond-to(tablet) {
+    width: min(100% - 64px, 1180px);
+  }
+}
+
+.section {
+  padding: 72px 0;
+
+  @include respond-to(desktop) {
+    padding: 104px 0;
+  }
+}
+
+.eyebrow {
+  margin: 0 0 18px;
+  color: rgba($white, .72);
+  font-size: $font-size-small;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+
+  &--dark {
+    color: $primary-color;
+  }
+}
+
+// 5. Шапка та навігація
+.header {
+  position: relative;
+  z-index: 5;
+  background: $white;
+
+  &__inner {
+    @include flex-between;
+    min-height: 82px;
+  }
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: $primary-color;
+  font-weight: 800;
+  line-height: 1.05;
+
+  &__mark {
+    display: grid;
+    width: 45px;
+    height: 45px;
+    place-items: center;
+    border: 2px solid $primary-color;
+    border-radius: 50%;
+    font-size: 14px;
+    letter-spacing: -.08em;
+  }
+
+  &__name {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+}
+
+.nav {
+  display: none;
+  gap: 28px;
+
+  a {
+    color: $text-color;
+    font-size: 14px;
+    font-weight: 700;
+    @include transition(color);
+
+    &:hover {
+      color: $primary-color;
+    }
+  }
+
+  &--open {
+    position: absolute;
+    top: 82px;
+    right: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 12px 24px 20px;
+    background: $white;
+    box-shadow: 0 12px 18px rgba(#000, .08);
+
+    a {
+      padding: 12px 0;
+    }
+  }
+
+  @include respond-to(desktop) {
+    display: flex;
+  }
+}
+
+.menu-toggle {
+  display: flex;
+  width: 42px;
+  height: 42px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+
+  span {
+    display: block;
+    height: 2px;
+    background: $primary-color;
+  }
+
+  @include respond-to(desktop) {
+    display: none;
+  }
+}
+
+// 6. Головний банер
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 510px;
+  display: flex;
+  align-items: center;
+  color: $white;
+  background:
+    linear-gradient(105deg, rgba(#251016, .94), rgba($primary-color, .88)),
+    radial-gradient(circle at 80% 25%, #c48a58, transparent 35%);
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    padding-block: 78px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: $heading-xl;
+    line-height: .98;
+    letter-spacing: -.055em;
+
+    span {
+      color: $secondary-color;
+    }
+  }
+
+  &__text {
+    max-width: 510px;
+    margin: 26px 0 30px;
+    color: rgba($white, .82);
+    font-size: $font-size-large;
+  }
+
+  &__ornament {
+    position: absolute;
+    right: -20px;
+    bottom: -55px;
+    color: rgba($white, .06);
+    font-size: clamp(130px, 25vw, 360px);
+    font-weight: 900;
+    letter-spacing: -.1em;
+  }
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 21px;
+  color: $text-color;
+  background: $secondary-color;
+  font-size: 14px;
+  font-weight: 800;
+  @include transition(background-color);
+
+  &:hover {
+    background: lighten($secondary-color, 9%);
+  }
+}
+
+// 7. Інформаційні блоки
+.intro {
+  background: $light-color;
+
+  &__grid {
+    display: grid;
+    gap: 25px;
+
+    h2 {
+      margin: 0;
+      font-size: clamp(34px, 5vw, 56px);
+      line-height: 1.08;
+      letter-spacing: -.04em;
+    }
+
+    @include respond-to(tablet) {
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+  }
+
+  &__copy {
+    color: $muted-color;
+    font-size: $font-size-large;
+
+    p {
+      margin-top: 0;
+    }
+  }
+}
+
+.text-link {
+  display: inline-flex;
+  gap: 18px;
+  align-items: center;
+  padding-bottom: 5px;
+  border-bottom: 1px solid $primary-color;
+  color: $primary-color;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.section-heading {
+  @include flex-between;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: 36px;
+
+  h2 {
+    margin: 0;
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.1;
+    letter-spacing: -.04em;
+  }
+
+  > p {
+    display: none;
+    max-width: 250px;
+    margin: 0;
+    color: $muted-color;
+    font-size: 14px;
+
+    @include respond-to(tablet) {
+      display: block;
+    }
+  }
+}
+
+.feature-grid,
+.news-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+
+  @include respond-to(mobile) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-to(desktop) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+}
+
+.feature-card {
+  position: relative;
+  min-height: 300px;
+  padding: 30px;
+  border: 1px solid #e6e2dc;
+  background: $white;
+  @include transition(transform);
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+
+  &__number {
+    position: absolute;
+    top: 25px;
+    right: 28px;
+    color: #aaa;
+    font-size: 12px;
+  }
+
+  &__icon {
+    display: grid;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 35px;
+    place-items: center;
+    border-radius: 50%;
+    color: $primary-color;
+    background: #f5e9e9;
+    font-size: 25px;
+  }
+
+  h3 {
+    margin: 0 0 10px;
+    font-size: 24px;
+  }
+
+  p {
+    min-height: 72px;
+    color: $muted-color;
+    font-size: 14px;
+  }
+
+  a {
+    color: $primary-color;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  &--accent {
+    color: $white;
+    border-color: $primary-color;
+    background: $primary-color;
+
+    .feature-card__number,
+    p {
+      color: rgba($white, .7);
+    }
+
+    .feature-card__icon {
+      color: $primary-color;
+      background: $secondary-color;
+    }
+
+    a {
+      color: $secondary-color;
+    }
+  }
+}
+
+.news {
+  background: $light-color;
+}
+
+.news-card {
+  &__visual {
+    display: grid;
+    min-height: 190px;
+    place-items: center;
+    color: rgba($white, .9);
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: .12em;
+
+    &--one {
+      background: linear-gradient(135deg, #6d1726, #b85a55);
+    }
+
+    &--two {
+      background: linear-gradient(135deg, #263b4d, #7796a1);
+    }
+
+    &--three {
+      background: linear-gradient(135deg, #a77b37, #e0bd72);
+    }
+  }
+
+  &__date {
+    margin: 18px 0 8px;
+    color: $primary-color;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+
+  h3 {
+    margin: 0 0 15px;
+    font-size: 19px;
+    line-height: 1.3;
+  }
+
+  a {
+    color: $primary-color;
+    font-size: 13px;
+    font-weight: 800;
+  }
+}
+
+// 8. Підвал
+.footer {
+  padding: 42px 0 20px;
+  color: $white;
+  background: #241b1d;
+
+  &__top,
+  &__bottom {
+    @include flex-between;
+    gap: 20px;
+  }
+
+  &__top {
+    padding-bottom: 34px;
+
+    > p {
+      color: rgba($white, .65);
+      font-size: 14px;
+    }
+  }
+
+  &__bottom {
+    flex-wrap: wrap;
+    padding-top: 18px;
+    border-top: 1px solid rgba($white, .16);
+    color: rgba($white, .6);
+    font-size: 12px;
+
+    a {
+      color: $secondary-color;
+    }
+  }
+}
+
+.brand--footer {
+  color: $white;
+
+  .brand__mark {
+    border-color: $secondary-color;
+    color: $secondary-color;
+  }
+}
+
+// 9. Адаптивність: додаткове компонування для планшетів і ПК
+@include respond-to(tablet) {
+  .hero {
+    min-height: 590px;
+  }
+
+  .feature-card {
+    padding: 34px;
+  }
+}
+
+@include respond-to(desktop) {
+  .hero {
+    min-height: 650px;
+  }
+
+  .news-card__visual {
+    min-height: 230px;
+  }
+}

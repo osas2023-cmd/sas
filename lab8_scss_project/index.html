@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Навчальна адаптивна сторінка Львівської політехніки">
+  <title>Львівська політехніка — Головна</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="#" aria-label="Львівська політехніка — головна">
+        <span class="brand__mark">LP</span>
+        <span class="brand__name">Львівська<br>політехніка</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false"
+        onclick="document.querySelector('.nav').classList.toggle('nav--open'); this.setAttribute('aria-expanded', this.getAttribute('aria-expanded') !== 'true')">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" aria-label="Головна навігація">
+        <a href="#university">Університет</a>
+        <a href="#study">Навчання</a>
+        <a href="#science">Наука</a>
+        <a href="#news">Новини</a>
+        <a href="#contacts">Контакти</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="university">
+      <div class="container hero__content">
+        <p class="eyebrow">Національний університет</p>
+        <h1>Львівська<br><span>політехніка</span></h1>
+        <p class="hero__text">Освіта, наука та інновації. Створюємо можливості для майбутнього.</p>
+        <a class="button" href="#study">Дізнатися більше <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero__ornament" aria-hidden="true">1844</div>
+    </section>
+
+    <section class="intro section" id="study">
+      <div class="container intro__grid">
+        <div>
+          <p class="eyebrow eyebrow--dark">Про університет</p>
+          <h2>Традиції, що<br>формують майбутнє</h2>
+        </div>
+        <div class="intro__copy">
+          <p>Національний університет «Львівська політехніка» — один із провідних закладів вищої освіти України. Університет поєднує багаторічну академічну традицію із сучасними освітніми та науковими підходами.</p>
+          <a class="text-link" href="#contacts">Про університет <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="features section" id="science">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow eyebrow--dark">Наші напрями</p><h2>Можливості для розвитку</h2></div>
+          <p>Знання та досвід для професійного зростання</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-card__number">01</span>
+            <div class="feature-card__icon">▤</div>
+            <h3>Освіта</h3>
+            <p>Сучасні освітні програми, практичні навички та академічна спільнота.</p>
+            <a href="#contacts" aria-label="Детальніше про освіту">Детальніше ↗</a>
+          </article>
+          <article class="feature-card feature-card--accent">
+            <span class="feature-card__number">02</span>
+            <div class="feature-card__icon">⌘</div>
+            <h3>Наука</h3>
+            <p>Дослідження, лабораторії та співпраця з науковими установами.</p>
+            <a href="#contacts" aria-label="Детальніше про науку">Детальніше ↗</a>
+          </article>
+          <article class="feature-card">
+            <span class="feature-card__number">03</span>
+            <div class="feature-card__icon">◇</div>
+            <h3>Інновації</h3>
+            <p>Розробки, технології та проєкти для потреб сучасного суспільства.</p>
+            <a href="#contacts" aria-label="Детальніше про інновації">Детальніше ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="news section" id="news">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow eyebrow--dark">Будьте в курсі</p><h2>Останні новини</h2></div>
+          <a class="text-link" href="#contacts">Усі новини ↗</a>
+        </div>
+        <div class="news-grid">
+          <article class="news-card">
+            <div class="news-card__visual news-card__visual--one"><span>LPNU</span></div>
+            <p class="news-card__date">Університет · Освіта</p>
+            <h3>Навчання та можливості для студентської спільноти</h3>
+            <a href="#contacts">Читати далі ↗</a>
+          </article>
+          <article class="news-card">
+            <div class="news-card__visual news-card__visual--two"><span>SCIENCE</span></div>
+            <p class="news-card__date">Наука · Дослідження</p>
+            <h3>Наукові ідеї, що стають інноваційними рішеннями</h3>
+            <a href="#contacts">Читати далі ↗</a>
+          </article>
+          <article class="news-card">
+            <div class="news-card__visual news-card__visual--three"><span>FUTURE</span></div>
+            <p class="news-card__date">Події · Спільнота</p>
+            <h3>Події та ініціативи університетського життя</h3>
+            <a href="#contacts">Читати далі ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contacts">
+    <div class="container footer__top">
+      <div class="brand brand--footer"><span class="brand__mark">LP</span><span class="brand__name">Львівська<br>політехніка</span></div>
+      <p>Знання. Наука. Майбутнє.</p>
+    </div>
+    <div class="container footer__bottom">
+      <span>© 2025 Навчальний макет для лабораторної роботи №8</span>
+      <a href="#university">На початок ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
