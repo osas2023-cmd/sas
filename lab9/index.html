@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота №9 — JavaScript</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #243044;
+            background: #f3f6fb;
+        }
+        header {
+            padding: 32px 20px;
+            color: white;
+            text-align: center;
+            background: #243b64;
+        }
+        main {
+            width: min(900px, calc(100% - 32px));
+            margin: 28px auto;
+        }
+        section {
+            margin-bottom: 18px;
+            padding: 22px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 14px rgba(20, 40, 70, .08);
+        }
+        h2 { margin-top: 0; color: #243b64; }
+        code {
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: #edf1f7;
+        }
+        .notice {
+            padding: 14px 16px;
+            border-left: 4px solid #3976c6;
+            background: #eef5ff;
+        }
+        a { color: #245fa8; }
+        footer { padding: 20px; text-align: center; color: #65738a; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Лабораторна робота №9</h1>
+        <p>Ініціалізації змінних. Робота з JavaScript в консолі браузера</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Мета роботи</h2>
+            <p>
+                Навчитися оголошувати змінні за допомогою <code>var</code>,
+                <code>let</code> і <code>const</code>, визначати типи даних,
+                досліджувати область видимості, hoisting та приведення типів
+                у JavaScript.
+            </p>
+        </section>
+
+        <section>
+            <h2>Виконання роботи</h2>
+            <p>
+                У файлі <code>js/main.js</code> реалізовано п’ять завдань:
+                ініціалізацію змінних і hoisting, область видимості,
+                приведення типів, роботу з об’єктами та
+                <code>Object.freeze()</code>, а також функцію
+                <code>checkType(value)</code>.
+            </p>
+            <div class="notice">
+                <strong>Як переглянути результати:</strong>
+                відкрий інструменти розробника браузера (F12 або
+                Cmd + Option + I на Mac), перейди на вкладку
+                <strong>Console</strong> та переглянь результати виконання.
+            </div>
+        </section>
+
+        <section>
+            <h2>Висновок</h2>
+            <p>
+                Під час роботи досліджено відмінності між <code>var</code>,
+                <code>let</code> і <code>const</code>, особливості hoisting
+                та областей видимості. Перевірено типи даних і приведення
+                типів, а також роботу з об’єктами та їх заморожуванням
+                за допомогою <code>Object.freeze()</code>.
+            </p>
+        </section>
+
+        <p><a href="../lab2/index.html">Повернутися до списку лабораторних робіт</a></p>
+    </main>
+
+    <footer>© 2026. Лабораторна робота №9</footer>
+    <script src="js/main.js"></script>
+</body>
+</html>
