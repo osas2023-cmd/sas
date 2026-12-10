@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторна робота №10 — Цикли JavaScript</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a class="back" href="../lab2/index.html">← Список лабораторних робіт</a>
+      <p class="eyebrow">Програмування в Internet / Лабораторна №10</p>
+      <h1>Робота з циклами<br>в JavaScript</h1>
+      <p class="intro">Практичні задачі з циклами for, while, do-while та оператором switch.</p>
+    </div>
+  </header>
+  <main class="container">
+    <section aria-labelledby="choose">
+      <h2 id="choose">Вибери свій варіант</h2>
+      <p>Натисни «Запустити», введи дані у вікно prompt(). Результати з'являться тут і в консолі браузера.</p>
+      <div class="tabs" role="group" aria-label="Варіант роботи">
+        <button type="button" class="tab active" data-variant="1" aria-pressed="true">Варіант 1</button>
+        <button type="button" class="tab" data-variant="2" aria-pressed="false">Варіант 2</button>
+      </div>
+    </section>
+    <section id="variant1" class="tasks" aria-label="Завдання варіанта 1">
+      <article class="task"><span class="num">01 / for</span><h3>Ромб із цифр</h3><p>Побудова симетричного ромба за введеним розміром n.</p><button data-task="diamond">Запустити</button></article>
+      <article class="task"><span class="num">02 / while</span><h3>Сума ряду</h3><p>S = 1 + 1/2 + 1/3 + … + 1/n.</p><button data-task="harmonic">Запустити</button></article>
+      <article class="task"><span class="num">03 / do-while</span><h3>Вгадай число</h3><p>Вгадай випадкове число від 1 до 20 за підказками.</p><button data-task="guess">Запустити</button></article>
+    </section>
+    <section id="variant2" class="tasks" aria-label="Завдання варіанта 2" hidden>
+      <article class="task"><span class="num">01 / for</span><h3>Матриця 0 і 1</h3><p>Побудова шахової матриці n × n з одиницями та нулями.</p><button data-task="matrix">Запустити</button></article>
+      <article class="task"><span class="num">02 / while</span><h3>Геометричний ряд</h3><p>S = a + ar + ar² + … + arⁿ⁻¹.</p><button data-task="geometric">Запустити</button></article>
+      <article class="task"><span class="num">03 / switch</span><h3>Калькулятор</h3><p>Операції +, −, *, /, %. Введи end для завершення.</p><button data-task="calculator">Запустити</button></article>
+    </section>
+    <section class="result" aria-labelledby="result-title">
+      <div class="result-head"><h2 id="result-title">Результат виконання</h2><button id="clear" class="clear" type="button">Очистити</button></div>
+      <pre id="output" aria-live="polite">Вибери завдання для запуску.</pre>
+      <p class="hint">Консоль: у Chrome натисни Cmd + Option + J на Mac або Ctrl + Shift + J на Windows.</p>
+    </section>
+  </main>
+  <footer>Лабораторна робота №10 · HTML, CSS та JavaScript</footer>
+</body>
+</html>
