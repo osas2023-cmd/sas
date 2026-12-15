@@ -1,0 +1,17 @@
+body {
+    font-family: Arial, sans-serif;
+    max-width: 800px;
+    margin: 24px auto;
+    padding: 0 16px;
+    line-height: 1.5;
+}
+
+h3 {
+    border-top: 1px solid #ccc;
+    padding-top: 12px;
+}
+
+input, select, button {
+    margin: 4px;
+    max-width: 100%;
+}

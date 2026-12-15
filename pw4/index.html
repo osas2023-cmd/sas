@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практична робота №4</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js" defer></script>
+</head>
+<body>
+    <a href="../lab2/index.html">Повернутися до списку робіт</a>
+    <h1>Практична робота №4</h1>
+    <p>Робота з об'єктами в JavaScript. Прототипне наслідування.</p>
+    <h2>Варіант 1 — Система управління курсами</h2>
+
+    <h3>Курси та студенти</h3>
+    <ul id="courses"></ul>
+
+    <h3>Викладач</h3>
+    <p id="teacher"></p>
+
+    <h3>Студенти та їхні курси</h3>
+    <ul id="students"></ul>
+
+    <h3>Додати студента до курсу</h3>
+    <form id="enroll-form">
+        <label>Ім'я: <input type="text" name="name" required></label>
+        <label>Курс: <select name="course" id="course-select"></select></label>
+        <button type="submit">Додати</button>
+    </form>
+    <p id="message" role="status"></p>
+
+    <h3>Перевірка прототипного наслідування</h3>
+    <p id="prototype-check"></p>
+    <p>Результати також виводяться в консоль браузера.</p>
+</body>
+</html>
