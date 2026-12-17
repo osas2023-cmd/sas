@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 32" width="150" height="32">
+  <path fill="#2d2d2d" d="M4 10 Q5 6 18 6 Q31 6 33 10 L36 23 Q20 29 1 23 Z"/>
+  <ellipse cx="18.5" cy="10" rx="12.5" ry="2.5" fill="#fff"/>
+  <text x="19" y="20" font-family="Arial,sans-serif" font-size="6.5" font-weight="700" fill="#fff" text-anchor="middle">12kg</text>
+  <text x="43" y="22" font-family="Arial,sans-serif" font-size="18.5" font-weight="800" fill="#2d2d2d">PETWORLD</text>
+</svg>

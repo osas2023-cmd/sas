@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Store &amp; Beyond | Petworld</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="top-bar">
+        <div class="container navigation">
+            <a class="brand" href="#home" aria-label="Petworld home">
+                <img src="assets/logo.svg" alt="Petworld" width="150" height="32">
+            </a>
+            <nav aria-label="Main navigation">
+                <a href="#newsletter">Sign Up</a>
+                <button class="button button-blue" type="button" id="login-button">Log in</button>
+            </nav>
+        </div>
+    </header>
+    <main id="home">
+        <section class="hero">
+            <div class="container hero-inner">
+                <div class="hero-copy">
+                    <h1>Pet Store<br>&amp; Beyond</h1>
+                    <p>This is a sample landing page, created with Figma and Anima. No coding involved.</p>
+                    <a class="button button-yellow" href="#features">Get Started</a>
+                </div>
+                <img class="hero-image" src="assets/hero.jpg" alt="Two small dogs in colourful outfits" width="500" height="460">
+            </div>
+        </section>
+
+        <section class="video-section" aria-label="Pet care introduction">
+            <div class="video-preview">
+                <video id="pet-video" width="760" height="460" preload="metadata" poster="assets/video.jpg" playsinline>
+                    <source src="assets/pet-care.mp4" type="video/mp4">
+                    Your browser does not support video playback.
+                </video>
+                <button class="play-button" type="button" id="play-button" aria-label="Play pet care video">
+                    <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><path fill="currentColor" d="M11 5v30l25-15z"/></svg>
+                </button>
+            </div>
+        </section>
+
+        <section class="partners" aria-label="Partner brands">
+            <div class="container partner-list">
+                <picture>
+                    <source media="(max-width: 760px)" srcset="assets/partners-mobile.svg">
+                    <img src="assets/partners.svg" alt="Nestlé, Apple, Beco, Amazon, Google, Walmart">
+                </picture>
+            </div>
+        </section>
+
+        <section class="features" id="features" aria-label="Our services">
+            <div class="container feature-list">
+                <article>
+                    <img src="assets/food.svg" alt="" width="64" height="64">
+                    <h2>Best quality pet food</h2>
+                    <p>Super delicious food. Available in a range of delicious flavours.</p>
+                </article>
+                <article>
+                    <img src="assets/toys.svg" alt="" width="64" height="64">
+                    <h2>Toys &amp; Accessories</h2>
+                    <p>Soft toys, chew toys and everything else your pet needs.</p>
+                </article>
+                <article>
+                    <img src="assets/medical.svg" alt="" width="64" height="64">
+                    <h2>Pets medical care</h2>
+                    <p>Get the best care for your pets and keep them healthy.</p>
+                </article>
+                <article>
+                    <img src="assets/grooming.svg" alt="" width="64" height="64">
+                    <h2>Full service grooming</h2>
+                    <p>Make your pet look and feel their very best.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="feedback" aria-label="Customer feedback">
+            <div class="container feedback-inner">
+                <img src="assets/customer.png" alt="Customer portrait" width="353" height="353">
+                <blockquote>
+                    <span class="quote-mark" aria-hidden="true">“</span>
+                    <p>We love our pets and want them to have the very best. Finding everything they need in one place makes all the difference.</p>
+                    <cite>Petworld customer</cite>
+                </blockquote>
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <div class="container contact-inner">
+                <div class="contact-copy">
+                    <h2>Let’s talk,<br>woof!</h2>
+                    <p>Have a question about our products or services? We would love to hear from you.</p>
+                    <a href="#newsletter" class="button button-yellow">Contact us</a>
+                </div>
+                <img src="assets/contact.jpg" alt="French bulldog on a warm yellow background" width="475" height="360">
+            </div>
+        </section>
+    </main>
+    <footer id="newsletter">
+        <div class="container footer-inner">
+            <div class="footer-newsletter">
+                <a href="#home"><img class="footer-logo" src="assets/logo.svg" alt="Petworld" width="150" height="32"></a>
+                <form id="newsletter-form">
+                    <label for="email">Updates right to your Inbox</label>
+                    <div class="subscribe-row">
+                        <input id="email" type="email" placeholder="Email address" required>
+                        <button class="button button-blue" type="submit">Send</button>
+                    </div>
+                    <p class="form-message" id="form-message" aria-live="polite"></p>
+                </form>
+                <p class="copyright">© PETWORLD 2026</p>
+            </div>
+            <nav class="footer-links" aria-label="Footer navigation">
+                <div><h2>Our story</h2><a href="#home">About us</a><a href="#features">Services</a></div>
+                <div><h2>Pet care</h2><a href="#features">Products</a><a href="#contact">Contact</a></div>
+                <div><h2>Quick links</h2><a href="#newsletter">Sign Up</a><a href="#home">Home</a></div>
+            </nav>
+        </div>
+    </footer>
+    <dialog id="login-dialog">
+        <h2>Log in</h2>
+        <p>This is a demonstration page. Account authentication is not connected.</p>
+        <form method="dialog"><button class="button button-blue">Close</button></form>
+    </dialog>
+    <script>
+        const loginDialog = document.getElementById('login-dialog');
+        document.getElementById('login-button').addEventListener('click', () => loginDialog.showModal());
+        const video = document.getElementById('pet-video');
+        const playButton = document.getElementById('play-button');
+        playButton.addEventListener('click', async () => {
+            try {
+                await video.play();
+                video.controls = true;
+                playButton.hidden = true;
+            } catch {
+                video.controls = true;
+                playButton.hidden = true;
+            }
+        });
+        document.getElementById('newsletter-form').addEventListener('submit', (event) => {
+            event.preventDefault();
+            document.getElementById('form-message').textContent =
+                'Demo: the email was validated, but it was not sent to a server.';
+            event.target.reset();
+        });
+    </script>
+</body>
+</html>
